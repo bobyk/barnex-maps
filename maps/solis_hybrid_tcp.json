@@ -1,0 +1,221 @@
+{
+  "brand": "solis",
+  "model": "Hybrid S6-EH1P / RHI-1P",
+  "protocol_version": "solis_hybrid_tcp_v1",
+  "created_at": "2026-12-07T00:00:00Z",
+  "phases": 1,
+  "transport": {
+    "type": "tcp",
+    "port": 502,
+    "slave_id": 1,
+    "byte_order": "big_endian",
+    "merge_gap": 40,
+    "min_gap_ms": 350,
+    "alive_register": 35000,
+    "alive_fc": 4
+  },
+  "register_map": [
+    {
+      "name": "grid_power",
+      "address": 33263,
+      "function_code": 4,
+      "data_type": "int32",
+      "scale": -1,
+      "unit": "W",
+      "access": "read",
+      "valid_register": 33251,
+      "valid_min": 1000
+    },
+    {
+      "name": "grid_voltage",
+      "address": 33251,
+      "function_code": 4,
+      "data_type": "uint16",
+      "scale": 0.1,
+      "unit": "V",
+      "access": "read"
+    },
+    {
+      "name": "grid_frequency",
+      "address": 33282,
+      "function_code": 4,
+      "data_type": "uint16",
+      "scale": 0.01,
+      "unit": "Hz",
+      "access": "read",
+      "min_refresh_s": 300
+    },
+    {
+      "name": "pv_power",
+      "address": 33057,
+      "function_code": 4,
+      "data_type": "uint32",
+      "scale": 1,
+      "unit": "W",
+      "access": "read"
+    },
+    {
+      "name": "battery_power",
+      "address": 33149,
+      "function_code": 4,
+      "data_type": "int32",
+      "scale": 1,
+      "unit": "W",
+      "access": "read",
+      "sign_register": 33135,
+      "sign_negative_when": 1,
+      "sign_positive_when": 0
+    },
+    {
+      "name": "battery_soc",
+      "address": 33139,
+      "function_code": 4,
+      "data_type": "uint16",
+      "scale": 1,
+      "unit": "%",
+      "access": "read"
+    },
+    {
+      "name": "load_power",
+      "address": 33147,
+      "function_code": 4,
+      "data_type": "uint16",
+      "scale": 1,
+      "unit": "W",
+      "access": "read"
+    },
+    {
+      "name": "backup_load_power",
+      "address": 33148,
+      "function_code": 4,
+      "data_type": "int16",
+      "scale": 1,
+      "unit": "W",
+      "access": "read"
+    },
+    {
+      "name": "today_pv_energy",
+      "address": 33035,
+      "function_code": 4,
+      "data_type": "uint16",
+      "scale": 0.1,
+      "unit": "kWh",
+      "access": "read",
+      "min_refresh_s": 300
+    },
+    {
+      "name": "total_pv_energy",
+      "address": 33029,
+      "function_code": 4,
+      "data_type": "uint32",
+      "scale": 1,
+      "unit": "kWh",
+      "access": "read",
+      "min_refresh_s": 300
+    },
+    {
+      "name": "today_import_energy",
+      "address": 33171,
+      "function_code": 4,
+      "data_type": "uint16",
+      "scale": 0.1,
+      "unit": "kWh",
+      "access": "read",
+      "min_refresh_s": 300
+    },
+    {
+      "name": "today_export_energy",
+      "address": 33175,
+      "function_code": 4,
+      "data_type": "uint16",
+      "scale": 0.1,
+      "unit": "kWh",
+      "access": "read",
+      "min_refresh_s": 300
+    },
+    {
+      "name": "total_import_energy",
+      "address": 33283,
+      "function_code": 4,
+      "data_type": "uint32",
+      "scale": 0.01,
+      "unit": "kWh",
+      "access": "read",
+      "min_refresh_s": 300,
+      "valid_register": 33251,
+      "valid_min": 1000
+    },
+    {
+      "name": "total_export_energy",
+      "address": 33285,
+      "function_code": 4,
+      "data_type": "uint32",
+      "scale": 0.01,
+      "unit": "kWh",
+      "access": "read",
+      "min_refresh_s": 300,
+      "valid_register": 33251,
+      "valid_min": 1000
+    },
+    {
+      "name": "today_load_energy",
+      "address": 33179,
+      "function_code": 4,
+      "data_type": "uint16",
+      "scale": 0.1,
+      "unit": "kWh",
+      "access": "read",
+      "min_refresh_s": 300
+    },
+    {
+      "name": "total_load_energy",
+      "address": 33177,
+      "function_code": 4,
+      "data_type": "uint32",
+      "scale": 1,
+      "unit": "kWh",
+      "access": "read",
+      "min_refresh_s": 300
+    },
+    {
+      "name": "today_battery_charge_energy",
+      "address": 33163,
+      "function_code": 4,
+      "data_type": "uint16",
+      "scale": 0.1,
+      "unit": "kWh",
+      "access": "read",
+      "min_refresh_s": 300
+    },
+    {
+      "name": "today_battery_discharge_energy",
+      "address": 33167,
+      "function_code": 4,
+      "data_type": "uint16",
+      "scale": 0.1,
+      "unit": "kWh",
+      "access": "read",
+      "min_refresh_s": 300
+    },
+    {
+      "name": "total_battery_charge_energy",
+      "address": 33161,
+      "function_code": 4,
+      "data_type": "uint32",
+      "scale": 1,
+      "unit": "kWh",
+      "access": "read",
+      "min_refresh_s": 300
+    },
+    {
+      "name": "total_battery_discharge_energy",
+      "address": 33165,
+      "function_code": 4,
+      "data_type": "uint32",
+      "scale": 1,
+      "unit": "kWh",
+      "access": "read",
+      "min_refresh_s": 300
+    }
+  ]
+}

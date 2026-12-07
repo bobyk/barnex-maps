@@ -37,7 +37,7 @@ not both, unless it changes shared tooling.
 | Victron | yes | Cerbo/Venus GX |
 | Luxpower | no | LXP/SNA hybrid (EG4 and other rebrands), RTU only |
 | SRNE | no | HF2430U60-100 |
-| Solis | no | Hybrid RHI/RAI |
+| Solis | yes | Hybrid RHI/RAI (RS485), S6-EH1P / RHI-1P via Wi-Fi stick (Modbus TCP) |
 | Sofar | no | G3 Hybrid |
 | Huawei | no | SUN2000 |
 | Sungrow | no | SH series |

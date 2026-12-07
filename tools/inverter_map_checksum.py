@@ -6,7 +6,11 @@ its bytes, so an author can reformat, re-indent or reorder keys without
 invalidating it:
 
     sha256( "name:address:function_code:data_type:scale;" for each entry,
-             in file order, + "b<bit>;" right after an entry that has "bit" )
+             in file order, + "b<bit>;" right after an entry that has "bit",
+             + "s<addr>,<neg>,<pos>;" for sign_register, "v<addr>,<min>;" for
+             valid_register, then once at the end "g<ms>;" when
+             transport.min_gap_ms != 150 and "a<fc>@<addr>;" when
+             transport.alive_register is set )
 
 `scale` is formatted with %.6f, and `data_type` uses the canonical spelling the
 firmware stores (uint16 / int16 / uint32 / int32 / float).
@@ -51,6 +55,18 @@ def content_checksum(doc: dict) -> str:
         h.update(line.encode("utf-8"))
         if entry.get("bit") is not None:   # only when used: existing checksums stay valid
             h.update(("b%d;" % int(entry["bit"])).encode("utf-8"))
+        if entry.get("sign_register") is not None:
+            h.update(("s%d,%d,%d;" % (int(entry["sign_register"]),
+                                      int(entry.get("sign_negative_when", 1)),
+                                      int(entry.get("sign_positive_when", 0)))).encode("utf-8"))
+        if entry.get("valid_register") is not None:
+            h.update(("v%d,%d;" % (int(entry["valid_register"]),
+                                   int(entry.get("valid_min", 1)))).encode("utf-8"))
+    tr = doc.get("transport", {})
+    if int(tr.get("min_gap_ms", 150)) != 150:
+        h.update(("g%d;" % int(tr["min_gap_ms"])).encode("utf-8"))
+    if tr.get("alive_register") is not None:
+        h.update(("a%d@%d;" % (int(tr.get("alive_fc", 4)), int(tr["alive_register"]))).encode("utf-8"))
     return h.hexdigest()
 
 

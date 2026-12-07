@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-19T08:41:03Z",
+  "updated_at": "2026-12-07T17:51:22Z",
   "maps": [
     {
       "vendor": "Deye",
@@ -139,6 +139,29 @@
       ],
       "notes": "RTU, 9600 baud, slave id 1 (evcc default for this template). A separate 'Solis string/PV-only' variant was investigated but not shipped — its meter register addressing could not be cross-verified and was excluded per the no-invention rule, not a distinct series worth a second file yet.",
       "sha256": "b5c7fb238d69e94e25d6a57f5c028f3a4d42f9e8f0b45fe835a868180e25d040"
+    },
+    {
+      "vendor": "Solis",
+      "file": "maps/solis_hybrid_tcp.json",
+      "label": "Solis S6-EH1P / RHI-1P hybrid via Wi-Fi stick (Modbus TCP)",
+      "status": "unverified",
+      "source": [
+        "https://oss.soliscloud.com/file/RS485_MODBUS%28ESINV-33000ID%29%20Hybrid%20Inverter.pdf",
+        "https://github.com/davidrapan/ha-solarman/blob/84982c5be1cda2c9642d87dd37e2bffd4aef6b83/custom_components/solarman/inverter_definitions/solis_hybrid.yaml",
+        "https://github.com/evcc-io/evcc/blob/43eb92c0b1417bb61c2fdaea7b5852ba41239401/templates/definition/meter/solis-hybrid.yaml",
+        "https://github.com/Pho3niX90/solis_modbus/tree/ef97c3363c5292c8d884a5c6a5d3ce45d5c6a830/custom_components/solis_modbus"
+      ],
+      "models": [
+        "S6-EH1P",
+        "RHI-1P"
+      ],
+      "match": [
+        "S6-EH1P",
+        "RHI-1P",
+        "Hybrid-1P-*"
+      ],
+      "notes": "S2-WL-ST stick, port 502 or Solarman V5. The S3-WIFI-ST stick has no local access. Battery sign from reg 33135; grid only with a meter/CT (33251).",
+      "sha256": "7d69a5d9dcffd3805f43e8161b76d4fc0e4233e415c35e951b2c0b65621ef411"
     },
     {
       "vendor": "Sofar",
