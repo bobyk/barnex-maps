@@ -217,5 +217,6 @@
       "access": "read",
       "min_refresh_s": 300
     }
-  ]
+  ],
+  "checksum": "0a74a3535a986bd25d37aeb7f27593d08561201e3d2b3f45fef01ba643076472"
 }
