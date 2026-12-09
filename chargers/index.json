@@ -66,10 +66,10 @@
       "id": "eveus-v1-1",
       "vendor": "eveus",
       "variant": "v1",
-      "rev": 1,
+      "rev": 2,
       "file": "chargers/maps/eveus_v1.json",
-      "sha256": "6e9718e6fa94f682969ef4dcb7b93fc3c414cb23dd916e0909a6f7c74a23bdc6",
-      "sig": "c48ca581294d9d3a9a99c20de2dbea1125578db33f43831689d5e104467063e3805af291c4ace76bb4460b06f020d004c8945567dbd6437b165d46d3c769300f",
+      "sha256": "37ef788ae7ef60247eae4e9891383ac54629724198685ed5dbb858ee4d80d0bd",
+      "sig": "8526d8a917b0f730980c16b2106e659ba8942fe82569d3f026e24308620e30b33dfae6cf33138adae4fb59901d679f167c3d474f59358a589012d65791580a04",
       "verified": false,
       "label": "Eveus EnergyStar 1.x (V1.33–V1.51)",
       "detect_summary": {
