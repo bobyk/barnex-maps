@@ -9,7 +9,8 @@ invalidating it:
              in file order, + "b<bit>;" right after an entry that has "bit",
              + "s<addr>,<neg>,<pos>;" for sign_register, "v<addr>,<min>;" for
              valid_register, then once at the end "g<ms>;" when
-             transport.min_gap_ms != 150 and "a<fc>@<addr>;" when
+             transport.min_gap_ms != 150, "t<ms>;" when
+             transport.timeout_ms != 1000 and "a<fc>@<addr>;" when
              transport.alive_register is set )
 
 `scale` is formatted with %.6f, and `data_type` uses the canonical spelling the
@@ -65,6 +66,8 @@ def content_checksum(doc: dict) -> str:
     tr = doc.get("transport", {})
     if int(tr.get("min_gap_ms", 150)) != 150:
         h.update(("g%d;" % int(tr["min_gap_ms"])).encode("utf-8"))
+    if int(tr.get("timeout_ms", 1000)) != 1000:
+        h.update(("t%d;" % int(tr["timeout_ms"])).encode("utf-8"))
     if tr.get("alive_register") is not None:
         h.update(("a%d@%d;" % (int(tr.get("alive_fc", 4)), int(tr["alive_register"]))).encode("utf-8"))
     return h.hexdigest()

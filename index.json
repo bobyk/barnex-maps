@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07T18:04:13Z",
+  "updated_at": "2026-12-09T19:30:44Z",
   "maps": [
     {
       "vendor": "Deye",
@@ -161,7 +161,7 @@
         "Hybrid-1P-*"
       ],
       "notes": "S2-WL-ST stick, port 502 or Solarman V5. The S3-WIFI-ST stick has no local access. Battery sign from reg 33135; grid only with a meter/CT (33251).",
-      "sha256": "c0e4fd1039ebee8e316fb3b88e7bb0c944ca8b44caae3087d3129bda9b36f82d"
+      "sha256": "07fe3a135cebfb81017e33ab26b8f84b52b80889b225c471265355e9cdab5fff"
     },
     {
       "vendor": "Sofar",

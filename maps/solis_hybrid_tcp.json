@@ -11,6 +11,7 @@
     "byte_order": "big_endian",
     "merge_gap": 40,
     "min_gap_ms": 350,
+    "timeout_ms": 3000,
     "alive_register": 35000,
     "alive_fc": 4
   },
@@ -218,5 +219,5 @@
       "min_refresh_s": 300
     }
   ],
-  "checksum": "0a74a3535a986bd25d37aeb7f27593d08561201e3d2b3f45fef01ba643076472"
+  "checksum": "9cf71c5918d40873f56999590b186d354e4616ea540423d5f3539b7dde6cd8a9"
 }

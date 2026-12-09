@@ -61,6 +61,7 @@ That is why inverter maps are not signed and charger maps with commands are
 | `serial_config` | `8N1` | RTU only: `8N1`, `8N2`, `8E1`, `8O1`, `7E1` |
 | `merge_gap` | `24` | 0–48. How many unused registers the reader may read to merge two entries into one request. Raise it only for inverters that tolerate reading holes (Deye three-phase maps use 40) |
 | `min_gap_ms` | `150` | 0–2000. Pause before every request after the first one in a poll. Solis loggers need 350 (their protocol asks for more than 300 ms between queries) |
+| `timeout_ms` | `1000` | 500–5000. How long one plain Modbus TCP request waits for its reply. The Solis S2-WL-ST stick needs 3000: it answers data reads in more than a second. Readers that predate this field reject a map that sets it (checksum mismatch) |
 | `alive_register` | none | 0–65535. Read first in every poll (one register, function code `alive_fc`). A read of `0` means the logger serves a blank register image after a reboot, so the whole poll is skipped and held values stay as they were |
 | `alive_fc` | `4` | `3` or `4`, function code for `alive_register` |
 
@@ -199,7 +200,8 @@ sha256( "name:address:function_code:data_type:scale;" per entry, in file order,
         + "b<bit>;" right after an entry that has "bit",
         + "s<addr>,<neg>,<pos>;" for "sign_register", "v<addr>,<min>;" for
           "valid_register", then once at the end "g<ms>;" when
-          transport.min_gap_ms is not 150 and "a<fc>@<addr>;" when
+          transport.min_gap_ms is not 150, "t<ms>;" when
+          transport.timeout_ms is not 1000 and "a<fc>@<addr>;" when
           transport.alive_register is set )
 ```
 
