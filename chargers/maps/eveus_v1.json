@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "kind": "charger",
+  "vendor": "eveus",
+  "variant": "v1",
+  "rev": 1,
+  "model_hint": "Eveus EnergyStar 1.x (fw 1.3x–1.5x)",
+  "verified": false,
+  "transport": { "type": "http", "port": 80, "auth": "basic" },
+  "detect": {
+    "probe": { "method": "POST", "path": "/main" },
+    "all": [
+      { "json": "currentSet", "exists": true },
+      { "json": "IEM1", "exists": true },
+      { "json": "limitsStatus", "exists": true }
+    ],
+    "none": [
+      { "json": "verFWWifi", "exists": true },
+      { "json": "voltKoef1", "exists": true }
+    ]
+  },
+  "auth_check": { "method": "GET", "path": "/", "ok": [200], "bad": [401], "default_creds": [] },
+  "ident": {
+    "serial": [],
+    "fw": [],
+    "model": []
+  },
+  "poll": { "method": "POST", "path": "/main", "min_interval_ms": 1000 },
+  "read": {
+    "state": "state",
+    "set_a": "currentSet",
+    "meas_a": "curMeas1",
+    "volt": "voltMeas1",
+    "power_w": "powerMeas",
+    "session_kwh": "sessionEnergy",
+    "temp_c": "temperature1"
+  },
+  "states": { "1": "A", "2": "B", "3": "C", "15": "B", "16": "B", "17": "B", "18": "B", "19": "B", "20": "B", "22": "B", "4": "E", "5": "E", "6": "E", "7": "E", "8": "E", "9": "E", "10": "E", "11": "E", "12": "E", "14": "E" },
+  "cmd": {
+    "set_current": {
+      "method": "POST",
+      "path": "/pageEvent",
+      "body": "currentSet={v}",
+      "range": [7, 32]
+    },
+    "set_enabled": {
+      "method": "POST",
+      "path": "/pageEvent",
+      "body": "evseEnabled={v}",
+      "on": 0,
+      "off": 1
+    }
+  },
+  "quirks": { "skip_polls_after_write": 2, "single_connection": true }
+}

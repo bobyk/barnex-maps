@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-06T00:00:00Z",
+  "updated_at": "2026-12-09T14:38:56Z",
   "chargers": [
     {
       "id": "eveus-current-1",
@@ -57,6 +57,47 @@
         "none": [
           {
             "json": "verFWWifi",
+            "exists": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "eveus-v1-1",
+      "vendor": "eveus",
+      "variant": "v1",
+      "rev": 1,
+      "file": "chargers/maps/eveus_v1.json",
+      "sha256": "6e9718e6fa94f682969ef4dcb7b93fc3c414cb23dd916e0909a6f7c74a23bdc6",
+      "sig": "",
+      "verified": false,
+      "label": "Eveus EnergyStar 1.x (V1.33–V1.51)",
+      "detect_summary": {
+        "probe": {
+          "method": "POST",
+          "path": "/main"
+        },
+        "all": [
+          {
+            "json": "currentSet",
+            "exists": true
+          },
+          {
+            "json": "IEM1",
+            "exists": true
+          },
+          {
+            "json": "limitsStatus",
+            "exists": true
+          }
+        ],
+        "none": [
+          {
+            "json": "verFWWifi",
+            "exists": true
+          },
+          {
+            "json": "voltKoef1",
             "exists": true
           }
         ]
