@@ -3,7 +3,7 @@
   "kind": "charger",
   "vendor": "eveus",
   "variant": "v1",
-  "rev": 2,
+  "rev": 3,
   "model_hint": "Eveus EnergyStar 1.x (fw 1.3x–1.5x)",
   "verified": false,
   "transport": { "type": "http", "port": 80, "auth": "basic" },
@@ -35,7 +35,7 @@
     "session_kwh": "sessionEnergy",
     "temp_c": "temperature1"
   },
-  "states": { "1": "A", "2": "B", "3": "C", "15": "B", "16": "B", "17": "B", "18": "B", "19": "B", "20": "B", "22": "B", "4": "E", "5": "E", "6": "E", "7": "E", "8": "E", "9": "E", "10": "E", "11": "E", "12": "E", "14": "E", "13": "E", "21": "E", "23": "E", "24": "E" },
+  "states": { "1": "A", "2": "B", "3": "C", "15": "B", "16": "B", "17": "B", "18": "B", "19": "B", "20": "B", "22": "B", "4": "D", "5": "E", "6": "E", "7": "E", "8": "E", "9": "E", "10": "E", "11": "E", "12": "E", "14": "E", "13": "E", "21": "E", "23": "E", "24": "E" },
   "cmd": {
     "set_current": {
       "method": "POST",
@@ -46,9 +46,9 @@
     "set_enabled": {
       "method": "POST",
       "path": "/pageEvent",
-      "body": "evseEnabled={v}",
+      "body": "limitsStatus={v}",
       "on": 0,
-      "off": 1
+      "off": 512
     }
   },
   "quirks": { "skip_polls_after_write": 2, "single_connection": true }
