@@ -28,6 +28,15 @@
       "valid_min": 1000
     },
     {
+      "name": "grid_fault",
+      "address": 33121,
+      "function_code": 4,
+      "data_type": "uint16",
+      "bit": 9,
+      "unit": "",
+      "access": "read"
+    },
+    {
       "name": "grid_voltage",
       "address": 33251,
       "function_code": 4,
@@ -219,5 +228,5 @@
       "min_refresh_s": 300
     }
   ],
-  "checksum": "9cf71c5918d40873f56999590b186d354e4616ea540423d5f3539b7dde6cd8a9"
+  "checksum": "69394ae85bdf16c45968650f4bce78239ba82072536f721e4155655acfe953e2"
 }
