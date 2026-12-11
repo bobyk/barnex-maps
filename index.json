@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-09T19:30:44Z",
+  "updated_at": "2026-12-11T19:35:58Z",
   "maps": [
     {
       "vendor": "Deye",
@@ -160,8 +160,8 @@
         "RHI-1P",
         "Hybrid-1P-*"
       ],
-      "notes": "S2-WL-ST stick, port 502 or Solarman V5. The S3-WIFI-ST stick has no local access. Battery sign from reg 33135; grid only with a meter/CT (33251).",
-      "sha256": "07fe3a135cebfb81017e33ab26b8f84b52b80889b225c471265355e9cdab5fff"
+      "notes": "S2-WL-ST stick, port 502 or Solarman V5. The S3-WIFI-ST stick has no local access. Battery sign from reg 33135; grid only with a meter/CT (33251). Grid outage: 33251 reads 0 V and 33121 bit 9 (No Grid) is set — checked on a real S6-EH1P with the grid switched off.",
+      "sha256": "772ea19768bbf937f8f7676fdf8667df58ad2f22a3671c175b38ac1576dcd78b"
     },
     {
       "vendor": "Sofar",
