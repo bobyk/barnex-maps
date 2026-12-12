@@ -30,6 +30,51 @@
       "access": "read"
     },
     {
+      "name": "pv1_voltage",
+      "address": 33049,
+      "function_code": 4,
+      "data_type": "uint16",
+      "scale": 0.1,
+      "unit": "V",
+      "access": "read"
+    },
+    {
+      "name": "pv1_current",
+      "address": 33050,
+      "function_code": 4,
+      "data_type": "uint16",
+      "scale": 0.1,
+      "unit": "A",
+      "access": "read"
+    },
+    {
+      "name": "pv2_voltage",
+      "address": 33051,
+      "function_code": 4,
+      "data_type": "uint16",
+      "scale": 0.1,
+      "unit": "V",
+      "access": "read"
+    },
+    {
+      "name": "pv2_current",
+      "address": 33052,
+      "function_code": 4,
+      "data_type": "uint16",
+      "scale": 0.1,
+      "unit": "A",
+      "access": "read"
+    },
+    {
+      "name": "inverter_temp",
+      "address": 33093,
+      "function_code": 4,
+      "data_type": "int16",
+      "scale": 0.1,
+      "unit": "°C",
+      "access": "read"
+    },
+    {
       "name": "battery_power",
       "address": 33149,
       "function_code": 4,
@@ -204,5 +249,6 @@
       "access": "read",
       "min_refresh_s": 300
     }
-  ]
+  ],
+  "checksum": "c575433b6582ee73c3a21d094e7e8962ef3f1493d69b60e1b7b4c21db3378555"
 }

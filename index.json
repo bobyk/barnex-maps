@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12T07:38:15Z",
+  "updated_at": "2026-12-12T15:09:50Z",
   "maps": [
     {
       "vendor": "Deye",
@@ -138,7 +138,7 @@
         "RAI hybrid series"
       ],
       "notes": "RTU, 9600 baud, slave id 1 (evcc default for this template). A separate 'Solis string/PV-only' variant was investigated but not shipped — its meter register addressing could not be cross-verified and was excluded per the no-invention rule, not a distinct series worth a second file yet.",
-      "sha256": "b5c7fb238d69e94e25d6a57f5c028f3a4d42f9e8f0b45fe835a868180e25d040"
+      "sha256": "1a5fd8506b0922ae24cc2db6d8b971c45b2969bf3849b91c16af11304721531e"
     },
     {
       "vendor": "Solis",
@@ -161,7 +161,7 @@
         "Hybrid-1P-*"
       ],
       "notes": "S2-WL-ST stick, port 502 or Solarman V5. The S3-WIFI-ST stick has no local access. Battery sign from reg 33135; grid only with a meter/CT (33251). Grid outage: 33251 reads 0 V and 33121 bit 9 (No Grid) is set — checked on a real S6-EH1P with the grid switched off. House voltage off grid: backup port 33137 (load_voltage).",
-      "sha256": "c0bc25ff35e612a7a3bb9012be88604275085168904a9f8c33095af16e2faa50"
+      "sha256": "f4370ef98245571c9944d13806f6439c965dd67613f8330f18aa369fc5e87345"
     },
     {
       "vendor": "Sofar",

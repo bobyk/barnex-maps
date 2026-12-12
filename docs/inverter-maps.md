@@ -113,6 +113,19 @@ Without them it only sees the net sum of the phases, so export on one phase
 can hide an overload on another. The currents are optional; without them the
 phase current is P / U.
 
+Per-string and temperature names (shown to the user, never used for control):
+
+- `pv1_voltage` … `pv6_voltage` — PV string input voltage, V (`mV`/`kV`
+  converted), 0–1500 V.
+- `pv1_current` … `pv6_current` — PV string input current, A (`mA`
+  converted), 0–100 A.
+- `inverter_temp` — the inverter temperature to show, °C (no unit
+  conversion; use `scale` so the value is already in °C).
+- `inverter_temp_dc` — DC-side (or transformer) temperature, °C.
+- `inverter_temp_ac` — AC-side (or heatsink) temperature, °C.
+
+A value outside these ranges (temperatures: −40…150 °C) is treated as no data.
+
 Aliases: `grid_active_power`, `meter_power`, `pv_total_power`, `solar_power`,
 `consumption_power`, `soc`, `grid_freq`, `grid_connected`, `grid_failure`.
 
