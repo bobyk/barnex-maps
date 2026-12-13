@@ -1127,6 +1127,9 @@ def process_maps_index(index: dict, args, problems: list[str], root: Path) -> bo
                             f"must be one of {sorted(VALID_STATUS)}")
 
         proto = json.loads(map_path.read_text(encoding="utf-8")).get("protocol_version")
+        if not isinstance(proto, str) or not proto:
+            problems.append(f"{rel_path}: map file has no protocol_version")
+            continue
         if proto in seen_protocol:
             problems.append(f"{rel_path}: duplicate protocol_version {proto} "
                             f"(also {seen_protocol[proto]})")

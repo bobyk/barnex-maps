@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -57,7 +58,35 @@ class ProtocolVersionTests(unittest.TestCase):
         problems: list[str] = []
         changed = ui.process_maps_index({"maps": [e]}, argparse.Namespace(check=False), problems, FIX)
         self.assertTrue(changed)
-        self.assertEqual(e["protocol_version"], "solis_hybrid_v1")
+        self.assertEqual(e["protocol_version"], "fixture_v1")
+
+    def test_matching_value_is_no_problem_with_check(self):
+        e = entry("dup_a")
+        e["protocol_version"] = "fixture_v1"
+        e["sha256"] = ui.sha256_of(FIX / "dup_a.json")
+        problems: list[str] = []
+        changed = ui.process_maps_index({"maps": [e]}, argparse.Namespace(check=True), problems, FIX)
+        self.assertEqual(problems, [])
+        self.assertFalse(changed)
+
+    def test_map_without_protocol_version_is_a_problem(self):
+        base = json.loads((FIX / "dup_a.json").read_text())
+        for label, mutate in (("missing", lambda d: d.pop("protocol_version")),
+                              ("null", lambda d: d.update(protocol_version=None)),
+                              ("empty", lambda d: d.update(protocol_version="")),
+                              ("non-string", lambda d: d.update(protocol_version=3))):
+            with self.subTest(label), tempfile.TemporaryDirectory() as tmp:
+                doc = json.loads(json.dumps(base))
+                mutate(doc)
+                (Path(tmp) / "m.json").write_text(json.dumps(doc))
+                e = entry("m")
+                problems: list[str] = []
+                for check in (True, False):
+                    problems.clear()
+                    ui.process_maps_index({"maps": [e]}, argparse.Namespace(check=check), problems, Path(tmp))
+                    self.assertTrue(any("map file has no protocol_version" in p for p in problems), problems)
+                    self.assertFalse(any("stale" in p or "duplicate" in p for p in problems), problems)
+                    self.assertNotIn("protocol_version", e)
 
 
 if __name__ == "__main__":
