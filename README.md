@@ -88,7 +88,7 @@ A command profile for the Feyree charger exists only as a
    `battery_power` positive = charging. Flip with a negative `scale` if the
    source uses the opposite polarity.
 4. Run the validator. It checks every map against the schema and the
-   firmware's limits, and fills in `sha256` and `updated_at`:
+   firmware's limits, and fills in `sha256`, `protocol_version` and `updated_at`:
 
    ```bash
    python3 tools/update_index.py          # update the indexes
