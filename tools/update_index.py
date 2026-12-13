@@ -76,7 +76,7 @@ def validate_map(path: Path) -> list[str]:
 
     for field, cap in (("brand", BRAND_MAX), ("model", MODEL_MAX), ("protocol_version", PROTO_MAX)):
         val = doc.get(field)
-        if val is not None and len(val) > cap - 1:
+        if isinstance(val, str) and len(val) > cap - 1:
             errors.append(f"{field} too long ({len(val)} chars, max {cap - 1} — firmware char[{cap}]): {val!r}")
 
     transport = doc["transport"]
