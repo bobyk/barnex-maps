@@ -92,6 +92,10 @@ Commands make a profile able to change the device, so they are limited to four:
   requested temperature to `min..max` and, when the device has reported them, also to
   `read.set_min_c..read.set_max_c`, then rounds it to the nearest `step`. A `set_c` frame
   carries only the `set_c` data point, never `enable` or `countdown`.
+  Readers that predate `set_c` reject a profile that contains `cmd.set_c` or the `set_c`,
+  `set_min_c`, `set_max_c` roles, so adding them to an existing product's profile removes that
+  product's profile for those readers; add them only once every reader of that product
+  understands them.
 
 A `cmd` data point that `read` also declares must have a compatible type:
 `set_a`, `countdown` and `set_c` (int) need an int, `enable` as `bool` needs a bool, and `enable` as
