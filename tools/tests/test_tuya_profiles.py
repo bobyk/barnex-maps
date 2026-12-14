@@ -23,7 +23,8 @@ sys.path.insert(0, str(REPO / "tools"))
 import update_index as ui  # noqa: E402
 
 FIX = HERE / "fixtures" / "tuya"
-GOOD = ["ok_readonly.json", "ok_cmd.json", "ok_cmd_enum.json", "ok_relay.json"]
+GOOD = ["ok_readonly.json", "ok_cmd.json", "ok_cmd_enum.json", "ok_relay.json",
+        "ok_thermostat.json"]
 BAD = sorted(p.name for p in FIX.glob("bad_*.json"))
 
 
@@ -194,6 +195,26 @@ class ValidatorTests(unittest.TestCase):
         self.assertEqual(len(errors), 1, errors)
         self.assertIn("cmd.enable", errors[0])
         self.assertIn("read.enabled", errors[0])
+
+    def test_set_c_fixtures_fail_for_their_own_rule(self):
+        expect = {
+            "bad_set_c_charger": "only a 'relay' profile",
+            "bad_set_max_c_charger": "only a 'relay' profile",
+            "bad_set_c_no_read": "read.set_c is required",
+            "bad_set_c_read_dp_differs": "dp must equal",
+            "bad_set_c_scale_differs": "scale must equal",
+            "bad_set_c_step_not_multiple": "multiple of scale",
+            "bad_set_c_min_ge_max": "min must be less than max",
+            "bad_set_c_out_of_range": "set_c.max: must be a number within",
+            "bad_set_c_same_dp_enable": "same as cmd.enable's dp",
+            "bad_set_c_type_bool": "set_c.type: must be 'int'",
+            "bad_set_c_unknown_key": "unknown key 'foo'",
+        }
+        for name, text in expect.items():
+            with self.subTest(name):
+                doc, err, n = load(name + ".json")
+                self.assertIsNone(err)
+                self.assertTrue(any(text in e for e in ui.validate_tuya_profile(doc, n)), name)
 
     def test_cmd_type_compatibility_rule(self):
         doc, _, n = load("ok_cmd.json")

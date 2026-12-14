@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "thermo-test-1",
+  "rev": 1,
+  "kind": "relay",
+  "verified": false,
+  "label": "Test thermostat",
+  "match": {
+    "product_ids": [
+      "gdusjavy8i4dpjlt"
+    ]
+  },
+  "read": {
+    "enabled": {
+      "dp": 1,
+      "type": "bool"
+    },
+    "set_c": {
+      "dp": 1,
+      "type": "int"
+    },
+    "temp_c": {
+      "dp": 24,
+      "type": "int"
+    },
+    "set_max_c": {
+      "dp": 19,
+      "type": "int"
+    },
+    "set_min_c": {
+      "dp": 26,
+      "type": "int"
+    }
+  },
+  "cmd": {
+    "enable": {
+      "dp": 1,
+      "type": "bool"
+    },
+    "set_c": {
+      "dp": 1,
+      "type": "int",
+      "scale": 1,
+      "step": 1,
+      "min": 5,
+      "max": 80
+    }
+  }
+}

@@ -585,7 +585,12 @@ def process_chargers_index(args, problems: list[str]) -> tuple[bool, int]:
 
 TUYA_MAX_BYTES = 4096
 TUYA_ROLES = ("state", "set_a", "enabled", "power_w", "current_a", "voltage_v",
-              "session_kwh", "temp_c", "energy_kwh")
+              "session_kwh", "temp_c", "energy_kwh", "set_c", "set_min_c", "set_max_c")
+TUYA_RELAY_ONLY_ROLES = ("energy_kwh", "set_c", "set_min_c", "set_max_c")
+TUYA_SET_C_KEYS = {"dp", "type", "scale", "step", "min", "max"}
+TUYA_SET_C_LIMIT_MIN = -50   # cmd.set_c min/max bounds, degrees Celsius (inclusive)
+TUYA_SET_C_LIMIT_MAX = 120
+TUYA_SET_C_STEP_TOL = 1e-6   # how far step/scale may be from a whole number
 TUYA_TYPES = ("bool", "int", "enum", "str")
 TUYA_STATE_VALUES = ("A", "B", "C", "E")
 TUYA_TOP_KEYS = {"schema", "id", "rev", "kind", "verified", "label", "match",
@@ -691,7 +696,7 @@ def _tuya_cmd_vs_read(cmd, read, errors: list[str]) -> None:
     if not isinstance(cmd, dict) or not isinstance(read, dict):
         return
     for k, spec in cmd.items():
-        if k not in ("set_a", "enable", "countdown") or not isinstance(spec, dict):
+        if k not in ("set_a", "enable", "countdown", "set_c") or not isinstance(spec, dict):
             continue
         dp, ctype = spec.get("dp"), spec.get("type")
         if not _is_int(dp) or ctype not in _TUYA_CMD_READ_TYPES:
@@ -713,6 +718,67 @@ def _tuya_cmd_vs_read(cmd, read, errors: list[str]) -> None:
             if rtype in TUYA_TYPES and rtype not in _TUYA_CMD_READ_TYPES[ctype]:
                 errors.append(f"cmd.{k}: dp {dp} has type {ctype!r} but read.{role} "
                               f"declares the same dp as {rtype!r}")
+
+
+def _tuya_set_c(spec, read, enable, countdown, where: str, errors: list[str]) -> None:
+    """cmd.set_c: a thermostat setpoint written as an integer of (degrees C / scale)."""
+    if not isinstance(spec, dict):
+        errors.append(f"{where}: must be an object")
+        return
+    for kk in spec:
+        if kk not in TUYA_SET_C_KEYS:
+            errors.append(f"{where}: unknown key {kk!r}")
+    dp = spec.get("dp")
+    dp_ok = _is_int(dp) and 1 <= dp <= 255
+    if not dp_ok:
+        errors.append(f"{where}.dp: must be an integer 1..255")
+    if spec.get("type") != "int":
+        errors.append(f"{where}.type: must be 'int'")
+    scale = 1
+    scale_ok = True
+    if "scale" in spec:
+        sc = spec["scale"]
+        if not _is_num(sc) or not TUYA_SCALE_MIN <= sc <= TUYA_SCALE_MAX:
+            errors.append(f"{where}.scale: must be a number within "
+                          f"{TUYA_SCALE_MIN:g}..{TUYA_SCALE_MAX:g}")
+            scale_ok = False
+        else:
+            scale = sc
+    lo, hi = spec.get("min"), spec.get("max")
+    lims_ok = True
+    for name, v in (("min", lo), ("max", hi)):
+        if not _is_num(v) or not TUYA_SET_C_LIMIT_MIN <= v <= TUYA_SET_C_LIMIT_MAX:
+            errors.append(f"{where}.{name}: must be a number within "
+                          f"{TUYA_SET_C_LIMIT_MIN}..{TUYA_SET_C_LIMIT_MAX}")
+            lims_ok = False
+    if lims_ok and not lo < hi:
+        errors.append(f"{where}: min must be less than max")
+        lims_ok = False
+    if "step" in spec:
+        st = spec["step"]
+    else:
+        st = scale
+    if not _is_num(st) or st <= 0:
+        errors.append(f"{where}.step: must be a number greater than 0")
+    else:
+        if scale_ok and abs(st / scale - round(st / scale)) > TUYA_SET_C_STEP_TOL:
+            errors.append(f"{where}.step: must be a multiple of scale")
+        if lims_ok and st > hi - lo:
+            errors.append(f"{where}.step: must not exceed max - min")
+    if dp_ok:
+        for other, name in ((enable, "cmd.enable"), (countdown, "cmd.countdown")):
+            if isinstance(other, dict) and _is_int(other.get("dp")) and other["dp"] == dp:
+                errors.append(f"{where}: dp {dp} is the same as {name}'s dp "
+                              f"(one frame would carry the data point twice)")
+    rs = read.get("set_c") if isinstance(read, dict) else None
+    if not isinstance(rs, dict):
+        errors.append(f"read.set_c is required: cmd.set_c needs the setpoint the device reports")
+    else:
+        if dp_ok and rs.get("dp") != dp:
+            errors.append(f"read.set_c: dp must equal {where}.dp ({dp})")
+        rsc = rs.get("scale", 1)
+        if scale_ok and _is_num(rsc) and rsc != scale:
+            errors.append(f"read.set_c: scale must equal {where}.scale ({scale:g})")
 
 
 def validate_tuya_profile(doc, raw_len: int, draft: bool = False) -> list[str]:
@@ -785,7 +851,7 @@ def validate_tuya_profile(doc, raw_len: int, draft: bool = False) -> list[str]:
                 errors.append(f"{where}: unknown role")
                 continue
             is_state = role == "state"
-            if role == "energy_kwh" and kind != "relay":
+            if role in TUYA_RELAY_ONLY_ROLES and kind != "relay":
                 errors.append(f"{where}: only a 'relay' profile may declare this role")
             _tuya_dp_spec(spec, where, errors, allow_scale=not is_state, allow_map=is_state)
             if is_state and isinstance(spec, dict):
@@ -831,6 +897,11 @@ def validate_tuya_profile(doc, raw_len: int, draft: bool = False) -> list[str]:
                         errors.append(f"{where}: only a 'relay' profile may have a countdown")
                     _tuya_dp_spec(spec, where, errors, allow_scale=False, allow_map=False,
                                   types=("int",))
+                elif k == "set_c":
+                    if kind != "relay":
+                        errors.append(f"{where}: only a 'relay' profile may have a setpoint")
+                    _tuya_set_c(spec, read, cmd.get("enable"), cmd.get("countdown"),
+                                where, errors)
                 else:
                     errors.append(f"{where}: unknown command")
             if kind == "charger":

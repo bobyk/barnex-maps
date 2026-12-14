@@ -69,10 +69,12 @@ All optional, except `state` for `kind: charger` and `enabled` for a `relay` tha
 | `session_kwh` | energy of the current session |
 | `temp_c` | device temperature |
 | `energy_kwh` | `relay` only: cumulative energy counter of the device, kWh. It must be a cumulative counter: monotonic, resetting only when the device itself is reset. On standard sockets DP 17 is often an **increment** (energy since the last report), not a running total; do not map it to `energy_kwh` without checking on the device |
+| `set_c` | `relay` only: the setpoint the device reports, an int of (degrees C / `scale`) |
+| `set_min_c`, `set_max_c` | `relay` only: the lowest and highest setpoint the device itself accepts (same unit as `set_c`; `dp`, `type`, `scale` like any role) |
 
 ### `cmd` (optional)
 
-Commands make a profile able to change the device, so they are limited to three:
+Commands make a profile able to change the device, so they are limited to four:
 
 - `set_a`: `{"dp": N, "type": "int"}`
 - `enable`: `{"dp": N, "type": "bool"}` or `{"dp": N, "type": "enum", "on": "<str>", "off": "<str>"}` (`on`/`off`: ASCII only, every byte 0x20 to 0x7E, 1 to 23 bytes)
@@ -80,8 +82,19 @@ Commands make a profile able to change the device, so they are limited to three:
   seconds. Optional, but recommended (see below). Its `dp` must differ from `cmd.enable`'s `dp`
   (one command frame would carry the same data point twice).
 
+- `set_c` (`kind: "relay"` only): a temperature setpoint,
+  `{"dp": N, "type": "int", "scale": S, "step": T, "min": A, "max": B}`.
+  The raw value on the wire is the integer (degrees C / `scale`). `scale` (default 1,
+  within 0.001..1000) must equal `read.set_c`'s scale; `step` (default `scale`) is a number
+  greater than 0, a multiple of `scale` (within 1e-6) and at most `max - min`; `min` and `max`
+  are numbers with -50 <= min < max <= 120. `read.set_c` is required and must use the same
+  `dp`; `dp` must differ from `cmd.enable`'s and `cmd.countdown`'s. The client clamps a
+  requested temperature to `min..max` and, when the device has reported them, also to
+  `read.set_min_c..read.set_max_c`, then rounds it to the nearest `step`. A `set_c` frame
+  carries only the `set_c` data point, never `enable` or `countdown`.
+
 A `cmd` data point that `read` also declares must have a compatible type:
-`set_a` and `countdown` (int) need an int, `enable` as `bool` needs a bool, and `enable` as
+`set_a`, `countdown` and `set_c` (int) need an int, `enable` as `bool` needs a bool, and `enable` as
 `enum` needs an enum or str. A mismatch (for example a start/stop enum on a DP
 that `read` calls a bool) is an error: the same DP cannot carry two types.
 
