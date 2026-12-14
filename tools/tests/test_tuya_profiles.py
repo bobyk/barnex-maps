@@ -24,7 +24,7 @@ import update_index as ui  # noqa: E402
 
 FIX = HERE / "fixtures" / "tuya"
 GOOD = ["ok_readonly.json", "ok_cmd.json", "ok_cmd_enum.json", "ok_relay.json",
-        "ok_thermostat.json"]
+        "ok_thermostat.json", "ok_thermostat_tenths.json", "ok_thermostat_defaults.json"]
 BAD = sorted(p.name for p in FIX.glob("bad_*.json"))
 
 
@@ -209,6 +209,9 @@ class ValidatorTests(unittest.TestCase):
             "bad_set_c_same_dp_enable": "same as cmd.enable's dp",
             "bad_set_c_type_bool": "set_c.type: must be 'int'",
             "bad_set_c_unknown_key": "unknown key 'foo'",
+            "bad_set_c_same_dp_countdown": "same as cmd.countdown's dp",
+            "bad_set_c_step_gt_range": "step: must not exceed max - min",
+            "bad_set_c_min_bool": "set_c.min: must be a number within",
         }
         for name, text in expect.items():
             with self.subTest(name):

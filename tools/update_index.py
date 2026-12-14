@@ -772,7 +772,7 @@ def _tuya_set_c(spec, read, enable, countdown, where: str, errors: list[str]) ->
                               f"(one frame would carry the data point twice)")
     rs = read.get("set_c") if isinstance(read, dict) else None
     if not isinstance(rs, dict):
-        errors.append(f"read.set_c is required: cmd.set_c needs the setpoint the device reports")
+        errors.append("read.set_c is required: cmd.set_c needs the setpoint the device reports")
     else:
         if dp_ok and rs.get("dp") != dp:
             errors.append(f"read.set_c: dp must equal {where}.dp ({dp})")
