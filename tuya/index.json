@@ -19,12 +19,12 @@
     },
     {
       "id": "evse-qccdz-ebdm-1",
-      "rev": 6,
+      "rev": 7,
       "kind": "charger",
       "schema": 1,
       "file": "tuya/profiles/evse_qccdz_ebdm.json",
-      "sha256": "65910b24dd0bb34a41ad4f0e43b4ab1d5d5d24cd81db4422bd9b5e33e34d7c39",
-      "sig": "b21f91df6b45c5baca6e79dda65e59f476059a67dbfb800ff18b5fc326195e89d24bb32c7eee20c7fb85fd99f6d6be636d1e286bc4a0aeea5a834857fbba060c",
+      "sha256": "666804ff2ab57dcb97c2beebb6614c80b1e65e030028a0925cb7b6686c608771",
+      "sig": "2fb34f3947f2430af6dd822c7b3a53052dec981c666d92c07ef11b6931b8dab9fe76e98d31d074079b2264d9d3a04ff3f2791661c2ce142d6bc79b8c7d0f770b",
       "verified": true,
       "product_ids": [
         "ebdm8ax35pgodi2s"

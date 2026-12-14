@@ -33,6 +33,44 @@ def load(name: str):
     return doc, err, len(raw)
 
 
+class RampDownTests(unittest.TestCase):
+    """quirks.ramp_down: the same bounds as the firmware's parseRampDown (RampDown.h)."""
+
+    def errs(self, rd, kind="charger"):
+        doc, _, _ = load("ok_cmd.json")
+        doc["kind"] = kind
+        doc.setdefault("quirks", {})["ramp_down"] = rd
+        raw = json.dumps(doc)
+        return [e for e in ui.validate_tuya_profile(json.loads(raw), len(raw)) if "ramp_down" in e]
+
+    def test_full_block_ok(self):
+        self.assertEqual(self.errs({"step_a": 2, "gap_ms": 6000, "urgent_step_a": 2,
+                                    "urgent_gap_ms": 4000, "urgent_max_ms": 30000}), [])
+
+    def test_step_only_ok(self):
+        self.assertEqual(self.errs({"step_a": 3}), [])
+
+    def test_bad_values(self):
+        for rd in ({"step_a": 0}, {"step_a": 17}, {"step_a": 2.5}, {"step_a": True}, {"step_a": "2"},
+                   {"step_a": 2, "gap_ms": 999}, {"gap_ms": 6000}, {"urgent_step_a": 2},
+                   {"urgent_step_a": 2, "urgent_gap_ms": 16000},
+                   {"urgent_step_a": 2, "urgent_gap_ms": 4000, "urgent_max_ms": 61000},
+                   {"urgent_max_ms": 30000}, {"x": 1}, 2):
+            self.assertNotEqual(self.errs(rd), [], rd)
+
+    def test_relay_rejected(self):
+        self.assertIn("quirks.ramp_down is for chargers only", self.errs({"step_a": 2}, kind="relay"))
+
+    def test_charger_map_validator_shares_the_rule(self):
+        self.assertEqual(ui.ramp_down_errors({"urgent_step_a": 2, "urgent_gap_ms": 4000}, "q"), [])
+        self.assertNotEqual(ui.ramp_down_errors({"urgent_step_a": 2}, "q"), [])
+
+    def test_feyree_profile_carries_the_block(self):
+        doc = json.loads((REPO / "tuya" / "profiles" / "evse_qccdz_ebdm.json").read_text())
+        self.assertEqual(doc["quirks"]["ramp_down"], {"step_a": 2, "gap_ms": 6000, "urgent_step_a": 2,
+                                                       "urgent_gap_ms": 4000, "urgent_max_ms": 30000})
+
+
 class ValidatorTests(unittest.TestCase):
     def test_good_fixtures_have_no_errors(self):
         for name in GOOD:

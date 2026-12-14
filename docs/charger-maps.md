@@ -199,6 +199,31 @@ Optional. Only `set_current` and `set_enabled`:
 |---|---|
 | `skip_polls_after_write` | polls to skip after a command, for chargers that answer stale data right after a write |
 | `single_connection` | the charger handles one HTTP connection at a time |
+| `ramp_down` | how to lower the current while a vehicle charges, see below |
+
+#### `ramp_down`
+
+Some chargers fault ("over current") when the current limit drops a lot in one
+write: the vehicle needs a few seconds to follow a lower limit, and the box's
+own check is faster. `ramp_down` tells the client to lower in steps.
+
+```json
+"ramp_down": { "step_a": 2, "gap_ms": 6000,
+               "urgent_step_a": 2, "urgent_gap_ms": 4000, "urgent_max_ms": 30000 }
+```
+
+| field | range | meaning |
+|---|---|---|
+| `step_a` | 1..16 | amps per step for an ordinary lowering |
+| `gap_ms` | 1000..60000 | pause between ordinary steps (needs `step_a`) |
+| `urgent_step_a` | 1..16 | amps per step when the client must cut to protect the main breaker |
+| `urgent_gap_ms` | 1000..15000 | pause between those steps (required with `urgent_step_a`) |
+| `urgent_max_ms` | 1000..60000 | stop stepping after this and cut at once |
+
+Every field is optional; a missing block means every drop happens at once. The
+map only says how the charger likes to be lowered. Whether a protective cut may
+be stepped at all is the client's decision: a client may step it only while the
+overload is small and only for a bounded time, and must cut at once otherwise.
 
 ## Schema 2
 
