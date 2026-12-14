@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "evse-qccdz-ebdm-1",
-  "rev": 6,
+  "rev": 7,
   "kind": "charger",
   "verified": true,
   "label": "Feyree 22 kW, 1-phase install",
@@ -64,6 +64,15 @@
       "type": "enum",
       "on": "OpenCharging",
       "off": "CloseCharging"
+    }
+  },
+  "quirks": {
+    "ramp_down": {
+      "step_a": 2,
+      "gap_ms": 6000,
+      "urgent_step_a": 2,
+      "urgent_gap_ms": 4000,
+      "urgent_max_ms": 30000
     }
   }
 }

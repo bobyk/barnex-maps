@@ -310,6 +310,39 @@ MAX_CHARGER_READ_FIELDS = 32  # firmware cap on read fields
 MAX_CHARGER_FILE_BYTES = 8192  # firmware cap on charger map size
 
 
+# quirks.ramp_down (charger maps and Tuya charger profiles): how a client lowers the set current while
+# the car draws. Mirrors the firmware's parseRampDown (RampDown.h); the client alone decides whether a
+# cut under the load limit may be stepped at all.
+RAMP_STEP_A = (1, 16)
+RAMP_GAP_MS = (1000, 60000)
+RAMP_URGENT_GAP_MS = (1000, 15000)
+RAMP_URGENT_MAX_MS = (1000, 60000)
+
+
+def ramp_down_errors(rd, where: str) -> list[str]:
+    if rd is None:
+        return []
+    if not isinstance(rd, dict):
+        return [f"{where} must be an object"]
+    errs: list[str] = []
+    bounds = {"step_a": RAMP_STEP_A, "gap_ms": RAMP_GAP_MS, "urgent_step_a": RAMP_STEP_A,
+              "urgent_gap_ms": RAMP_URGENT_GAP_MS, "urgent_max_ms": RAMP_URGENT_MAX_MS}
+    for k, v in rd.items():
+        if k not in bounds:
+            errs.append(f"{where}: unknown key {k!r}")
+            continue
+        lo, hi = bounds[k]
+        if isinstance(v, bool) or not isinstance(v, int) or not lo <= v <= hi:
+            errs.append(f"{where}.{k} must be an integer {lo}..{hi}")
+    if "gap_ms" in rd and "step_a" not in rd:
+        errs.append(f"{where}.gap_ms needs step_a")
+    if "urgent_step_a" in rd and "urgent_gap_ms" not in rd:
+        errs.append(f"{where}.urgent_step_a needs urgent_gap_ms (no default pause under the limit)")
+    if ("urgent_gap_ms" in rd or "urgent_max_ms" in rd) and "urgent_step_a" not in rd:
+        errs.append(f"{where}.urgent_gap_ms / urgent_max_ms need urgent_step_a")
+    return errs
+
+
 def validate_charger_map(path: Path) -> list[str]:
     """Returns a list of error strings; empty means the map is structurally
     sound per this script's (necessarily partial) mirror of the firmware's
@@ -465,6 +498,12 @@ def validate_charger_map(path: Path) -> list[str]:
     for extra in set(cmd.keys()) - {"set_current", "set_enabled"}:
         errors.append(f"cmd.{extra}: not a recognised action (only set_current/set_enabled exist) — "
                         f"typo? this key will be silently ignored by the firmware")
+
+    quirks = doc.get("quirks")
+    if isinstance(quirks, dict):
+        # The firmware ignores an invalid ramp_down (every drop at once); reject it here so a map never
+        # ships one that silently does nothing.
+        errors.extend(ramp_down_errors(quirks.get("ramp_down"), "quirks.ramp_down"))
 
     return errors
 
@@ -820,7 +859,11 @@ def validate_tuya_profile(doc, raw_len: int, draft: bool = False) -> list[str]:
             errors.append("quirks must be an object")
         else:
             for k, v in quirks.items():
-                if k != "reassert_set_a_on_plug":
+                if k == "ramp_down":
+                    if kind != "charger":
+                        errors.append("quirks.ramp_down is for chargers only")
+                    errors.extend(ramp_down_errors(v, "quirks.ramp_down"))
+                elif k != "reassert_set_a_on_plug":
                     errors.append(f"quirks: unknown key {k!r}")
                 elif not isinstance(v, bool):
                     errors.append("quirks.reassert_set_a_on_plug must be a boolean")

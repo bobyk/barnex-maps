@@ -114,6 +114,11 @@ Clients should warn the user about that before using such a profile.
 `reassert_set_a_on_plug` (boolean): the device forgets its current limit when
 a vehicle connects, so the client should send it again.
 
+`ramp_down` (object, chargers only): how the client lowers the current limit
+while a vehicle charges. Some boxes fault ("over current") when the limit drops
+a lot in one write, because the vehicle needs a few seconds to follow. The
+format is shared with [charger maps](charger-maps.md#ramp_down).
+
 ## Signing
 
 A profile **with `cmd` must have a non-empty `sig`** in its index entry. A
