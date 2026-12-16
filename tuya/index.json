@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-28T20:40:00Z",
+  "updated_at": "2026-12-16T09:58:15Z",
   "profiles": [
     {
       "id": "feyree-evse-1",
@@ -30,6 +30,20 @@
         "ebdm8ax35pgodi2s"
       ],
       "label": "Feyree 22 kW, 1-phase install"
+    },
+    {
+      "id": "evse-qccdz-zma7-1",
+      "rev": 1,
+      "kind": "charger",
+      "schema": 1,
+      "file": "tuya/profiles/evse_qccdz_zma7.json",
+      "sha256": "687fcb69fbd020c23b09e32169e3b41de58340524b04f4baa44ff26044a163ec",
+      "sig": "",
+      "verified": false,
+      "product_ids": [
+        "zma7jiuomnao0lk4"
+      ],
+      "label": "EVSE qccdz zma7 (read-only, unverified)"
     }
   ]
 }
