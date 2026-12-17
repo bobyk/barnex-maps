@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17T19:59:25Z",
+  "updated_at": "2026-12-17T20:03:22Z",
   "profiles": [
     {
       "id": "feyree-evse-1",
@@ -47,17 +47,17 @@
     },
     {
       "id": "evse-qccdz-4ooi-1",
-      "rev": 1,
+      "rev": 2,
       "kind": "charger",
       "schema": 1,
       "file": "tuya/profiles/evse_qccdz_4ooi.json",
-      "sha256": "52733193791ff0197cddd1ad8f6af6abb8398c151a221a2bf53aea112aa9d951",
-      "sig": "",
+      "sha256": "1ca26b8b7d4fdaec09f7f18ed8799b61627a92be5b185b118116d607d99b6b0c",
+      "sig": "42073627e4a2a2fb040b5191300f78bc39a4b671a93f37b70373650a2b5cf12400ffbefd792eca221f79d500133290ac682c30413ebd5c99f49149d66af1c906",
       "verified": false,
       "product_ids": [
         "4ooiu7apnjjumn0d"
       ],
-      "label": "Feyree portable 16 A (read-only, unverified)"
+      "label": "Feyree portable 16 A (commands, unverified)"
     }
   ]
 }
