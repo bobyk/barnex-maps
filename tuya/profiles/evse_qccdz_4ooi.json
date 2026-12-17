@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "id": "evse-qccdz-4ooi-1",
-  "rev": 1,
+  "rev": 2,
   "kind": "charger",
   "verified": false,
-  "label": "Feyree portable 16 A (read-only, unverified)",
+  "label": "Feyree portable 16 A (commands, unverified)",
   "match": {
     "product_ids": [
       "4ooiu7apnjjumn0d"
@@ -58,6 +58,27 @@
       "dp": 110,
       "type": "int",
       "scale": 0.1
+    }
+  },
+  "cmd": {
+    "set_a": {
+      "dp": 114,
+      "type": "int"
+    },
+    "enable": {
+      "dp": 124,
+      "type": "enum",
+      "on": "OpenCharging",
+      "off": "CloseCharging"
+    }
+  },
+  "quirks": {
+    "ramp_down": {
+      "step_a": 2,
+      "gap_ms": 6000,
+      "urgent_step_a": 2,
+      "urgent_gap_ms": 4000,
+      "urgent_max_ms": 30000
     }
   }
 }
