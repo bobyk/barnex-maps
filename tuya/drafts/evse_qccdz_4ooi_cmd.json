@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "id": "evse-qccdz-4ooi-1",
+  "rev": 2,
+  "kind": "charger",
+  "verified": false,
+  "label": "Feyree portable 16 A (commands, unverified draft)",
+  "match": {
+    "product_ids": [
+      "4ooiu7apnjjumn0d"
+    ]
+  },
+  "limits": {
+    "min_a": 8,
+    "max_a": 16,
+    "phases": 1
+  },
+  "read": {
+    "state": {
+      "dp": 101,
+      "type": "enum",
+      "map": {
+        "no_connet": "A",
+        "no_connect": "A",
+        "connect": "B",
+        "wait_rfid": "B",
+        "wait_charing": "B",
+        "finish": "B",
+        "charing": "C",
+        "error": "E"
+      }
+    },
+    "set_a": {
+      "dp": 114,
+      "type": "int"
+    },
+    "voltage_v": {
+      "dp": 102,
+      "type": "int",
+      "scale": 0.1
+    },
+    "current_a": {
+      "dp": 105,
+      "type": "int",
+      "scale": 0.1
+    },
+    "power_w": {
+      "dp": 109,
+      "type": "int",
+      "scale": 100
+    },
+    "session_kwh": {
+      "dp": 112,
+      "type": "int",
+      "scale": 0.1
+    },
+    "temp_c": {
+      "dp": 110,
+      "type": "int",
+      "scale": 0.1
+    }
+  },
+  "cmd": {
+    "set_a": {
+      "dp": 114,
+      "type": "int"
+    },
+    "enable": {
+      "dp": 124,
+      "type": "enum",
+      "on": "OpenCharging",
+      "off": "CloseCharging"
+    }
+  },
+  "quirks": {
+    "ramp_down": {
+      "step_a": 2,
+      "gap_ms": 6000,
+      "urgent_step_a": 2,
+      "urgent_gap_ms": 4000,
+      "urgent_max_ms": 30000
+    }
+  }
+}
