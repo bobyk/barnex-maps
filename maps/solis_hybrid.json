@@ -93,6 +93,15 @@
       "access": "read"
     },
     {
+      "name": "battery_voltage",
+      "address": 33133,
+      "function_code": 4,
+      "data_type": "uint16",
+      "scale": 0.1,
+      "unit": "V",
+      "access": "read"
+    },
+    {
       "name": "load_power",
       "address": 33147,
       "function_code": 4,

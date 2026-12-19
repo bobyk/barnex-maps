@@ -66,6 +66,24 @@
       "access": "read"
     },
     {
+      "name": "battery_voltage",
+      "address": 37609,
+      "function_code": 3,
+      "data_type": "uint16",
+      "scale": 0.1,
+      "unit": "V",
+      "access": "read"
+    },
+    {
+      "name": "battery_temp",
+      "address": 37611,
+      "function_code": 3,
+      "data_type": "int16",
+      "scale": 0.1,
+      "unit": "C",
+      "access": "read"
+    },
+    {
       "name": "load_power",
       "address": 39225,
       "function_code": 3,

@@ -123,8 +123,12 @@ Per-string and temperature names (shown to the user, never used for control):
   conversion; use `scale` so the value is already in °C).
 - `inverter_temp_dc` — DC-side (or transformer) temperature, °C.
 - `inverter_temp_ac` — AC-side (or heatsink) temperature, °C.
+- `battery_voltage` — battery bank voltage as the inverter reports it, V
+  (`mV`/`kV` converted), above 0 and up to 1000 V; 0 means "not reported".
+- `battery_temp` — battery temperature, °C, −40…90 °C.
 
-A value outside these ranges (temperatures: −40…150 °C) is treated as no data.
+A value outside these ranges (inverter temperatures: −40…150 °C) is treated as no data.
+Firmware that predates a name ignores that entry.
 
 Aliases: `grid_active_power`, `meter_power`, `pv_total_power`, `solar_power`,
 `consumption_power`, `soc`, `grid_freq`, `grid_connected`, `grid_failure`.
