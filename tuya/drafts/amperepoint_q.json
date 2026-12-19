@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "id": "amperepoint-q-1",
+  "rev": 1,
+  "kind": "charger",
+  "verified": false,
+  "label": "Ampere Point Q37 (Q Series, 16 A 1-phase, unverified)",
+  "match": {
+    "product_ids": [
+      "fdfjiphjxtc9qyhd"
+    ]
+  },
+  "limits": {
+    "min_a": 6,
+    "max_a": 16,
+    "phases": 1
+  },
+  "read": {
+    "state": {
+      "dp": 3,
+      "type": "enum",
+      "map": {
+        "charger_free": "A",
+        "charger_insert": "B",
+        "charger_wait": "B",
+        "charger_pause": "B",
+        "charger_end": "B",
+        "charger_charging": "C",
+        "charger_fault": "E",
+        "charger_free_fault": "E"
+      }
+    },
+    "set_a": {
+      "dp": 4,
+      "type": "int"
+    },
+    "enabled": {
+      "dp": 18,
+      "type": "bool"
+    },
+    "power_w": {
+      "dp": 9,
+      "type": "int"
+    },
+    "session_kwh": {
+      "dp": 1,
+      "type": "int",
+      "scale": 0.01
+    },
+    "temp_c": {
+      "dp": 24,
+      "type": "int"
+    }
+  },
+  "cmd": {
+    "set_a": {
+      "dp": 4,
+      "type": "int"
+    },
+    "enable": {
+      "dp": 18,
+      "type": "bool"
+    }
+  },
+  "quirks": {
+    "reassert_set_a_on_plug": true
+  }
+}
