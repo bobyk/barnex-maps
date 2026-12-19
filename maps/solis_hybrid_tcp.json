@@ -140,6 +140,15 @@
       "access": "read"
     },
     {
+      "name": "battery_voltage",
+      "address": 33133,
+      "function_code": 4,
+      "data_type": "uint16",
+      "scale": 0.1,
+      "unit": "V",
+      "access": "read"
+    },
+    {
       "name": "load_power",
       "address": 33147,
       "function_code": 4,
@@ -282,5 +291,5 @@
       "min_refresh_s": 300
     }
   ],
-  "checksum": "45ab0f57f0d81d816c58507e017c487ffb7a780c1cd73bc8be873cdfc559dd58"
+  "checksum": "f627e5efdb15110f05fcfb4d207bbeb9ea87a4e90a7dbdbaa804c5c5171ea216"
 }

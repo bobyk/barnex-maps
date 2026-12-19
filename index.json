@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12T15:09:50Z",
+  "updated_at": "2026-12-19T16:51:36Z",
   "maps": [
     {
       "vendor": "Deye",
@@ -138,7 +138,7 @@
         "RAI hybrid series"
       ],
       "notes": "RTU, 9600 baud, slave id 1 (evcc default for this template). A separate 'Solis string/PV-only' variant was investigated but not shipped — its meter register addressing could not be cross-verified and was excluded per the no-invention rule, not a distinct series worth a second file yet.",
-      "sha256": "1a5fd8506b0922ae24cc2db6d8b971c45b2969bf3849b91c16af11304721531e"
+      "sha256": "bb33354800696f3d72df70e688eca6a0b2246eabf0e40b68068f3e47b06bd8c8"
     },
     {
       "vendor": "Solis",
@@ -161,7 +161,7 @@
         "Hybrid-1P-*"
       ],
       "notes": "S2-WL-ST stick, port 502 or Solarman V5. The S3-WIFI-ST stick has no local access. Battery sign from reg 33135; grid only with a meter/CT (33251). Grid outage: 33251 reads 0 V and 33121 bit 9 (No Grid) is set — checked on a real S6-EH1P with the grid switched off. House voltage off grid: backup port 33137 (load_voltage).",
-      "sha256": "f4370ef98245571c9944d13806f6439c965dd67613f8330f18aa369fc5e87345"
+      "sha256": "229855f2e67f3e80aaf9641a0b205f4a340c289d42dc1fefab9aa95a8381fd40"
     },
     {
       "vendor": "Sofar",
@@ -347,7 +347,7 @@
         "ASP-*KW-3P*"
       ],
       "notes": "Modbus TCP, port 502, unit id 247, holding registers (fc 3). Local port 502 is only open on units whose communication module runs a Modbus TCP server (WL-H3-G2 / Smart logger); probe it first (nc -zv <ip> 502). If it is closed, use an RS485-to-Ethernet gateway (Modbus TCP mode) on the EMS RS485 pins 17/18 of the 20-pin COM connector; the same map applies. Signs flipped from the source: meter power 38814 is +export and battery power 39237 is +discharge (both scale -1). battery_soc is BMS 1 (37612); a second battery stack (38310) is not summed. Needs Manager firmware 1.22 or newer: older firmware has energy counters at 0.1 kWh (this map reads 0.01) and frequency at 38846. grid_fault is 39065 bit 0. Per-phase meter power 38816/38818/38820 (+export in the source, flipped) and grid voltage 39123..39125 feed per-phase breaker protection. pv_power is the sum of pv1..pv6 on current firmware (pv1+pv2 only on older firmware).",
-      "sha256": "73e2a75cdea4f43de8aa857dd8af23dd6f7429a797a2ed8cce5c236c74ab8774"
+      "sha256": "3e06e219f10c25896640cee4302ed0dcab3948e3503253d94db9b1aa2129d888"
     },
     {
       "vendor": "FoxESS",
@@ -374,7 +374,7 @@
         "P3-*-SH*"
       ],
       "notes": "Modbus TCP, port 502, unit id 247, holding registers (fc 3). Local port 502 is only open on units whose communication module runs a Modbus TCP server (WL-H3-G2 / Smart logger); probe it first (nc -zv <ip> 502). If it is closed, use an RS485-to-Ethernet gateway (Modbus TCP mode) on the EMS RS485 pins 17/18 of the 20-pin COM connector; the same map applies. Signs flipped from the source: meter power 38814 is +export and battery power 39237 is +discharge (both scale -1). battery_soc is BMS 1 (37612); a second battery stack (38310) is not summed. Same register layout as the H3-Pro except grid_fault, which is 39066 bit 0 (39065 reads 0 on and off grid on this model, per a differential read cited in the source). Per-phase meter power 38816/38818/38820 (+export in the source, flipped) and grid voltage 39123..39125 feed per-phase breaker protection. pv_power is the sum of pv1..pv4 on current firmware (pv1+pv2 only on older firmware).",
-      "sha256": "c1431a6668c6073a524a5f90d6a385a39ab6f27155edeb9b293e8fc92dc72c98"
+      "sha256": "45803c87343437e9b7698af3a3d77303caad31857776540c843b592404d44737"
     }
   ]
 }
