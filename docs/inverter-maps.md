@@ -126,6 +126,11 @@ Per-string and temperature names (shown to the user, never used for control):
 - `battery_voltage` — battery bank voltage as the inverter reports it, V
   (`mV`/`kV` converted), above 0 and up to 1000 V; 0 means "not reported".
 - `battery_temp` — battery temperature, °C, −40…90 °C.
+- `generator_power` — power from the generator port, W, zero or positive. It is
+  read only while `grid_power` fails its `valid_register` check (the grid meter
+  shows no voltage). From 50 W up the device treats the site as off grid, running
+  on a generator, and keeps the rest of the readings.
+- `today_generator_energy` — generator energy today, kWh.
 
 A value outside these ranges (inverter temperatures: −40…150 °C) is treated as no data.
 Firmware that predates a name ignores that entry.
