@@ -76,7 +76,7 @@ def validate_map(path: Path) -> list[str]:
 
     for field, cap in (("brand", BRAND_MAX), ("model", MODEL_MAX), ("protocol_version", PROTO_MAX)):
         val = doc.get(field)
-        if val is not None and len(val) > cap - 1:
+        if isinstance(val, str) and len(val) > cap - 1:
             errors.append(f"{field} too long ({len(val)} chars, max {cap - 1} — firmware char[{cap}]): {val!r}")
 
     transport = doc["transport"]
@@ -1097,27 +1097,20 @@ def draft_main(file_arg: str) -> int:
     return 0
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--check", action="store_true",
-                    help="CI mode: fail on any validation/hash mismatch, write nothing")
-    ap.add_argument("--draft", metavar="FILE",
-                    help="validate one Tuya profile file that is not in the index (a cmd profile "
-                         "needs no signature here), print the index entry it will need, and exit")
-    args = ap.parse_args()
-    if args.draft:
-        return draft_main(args.draft)
-
-    index = json.loads(INDEX_PATH.read_text())
-    problems: list[str] = []
+def process_maps_index(index: dict, args, problems: list[str], root: Path) -> bool:
+    """Validate every inverter-map entry in `index["maps"]` against its file
+    under `root`, keep `sha256` and `protocol_version` in step with the file
+    (generated, never hand-edited) and flag two entries sharing one
+    `protocol_version`. Returns whether the index was modified."""
     changed = False
+    seen_protocol: dict[str, str] = {}
 
     for entry in index.get("maps", []):
         rel_path = entry.get("file")
         if not rel_path:
             problems.append(f"index entry missing 'file': {entry}")
             continue
-        map_path = ROOT / rel_path
+        map_path = root / rel_path
         if not map_path.exists():
             problems.append(f"{rel_path}: referenced in index.json but does not exist")
             continue
@@ -1133,6 +1126,24 @@ def main() -> int:
             problems.append(f"{rel_path}: invalid or missing 'status' ({status!r}), "
                             f"must be one of {sorted(VALID_STATUS)}")
 
+        proto = json.loads(map_path.read_text(encoding="utf-8")).get("protocol_version")
+        if not isinstance(proto, str) or not proto:
+            problems.append(f"{rel_path}: map file has no protocol_version")
+            continue
+        if proto in seen_protocol:
+            problems.append(f"{rel_path}: duplicate protocol_version {proto} "
+                            f"(also {seen_protocol[proto]})")
+        else:
+            seen_protocol[proto] = rel_path
+        if entry.get("protocol_version") != proto:
+            if args.check:
+                problems.append(f"{rel_path}: protocol_version in index is stale "
+                                f"(run without --check)")
+            else:
+                entry["protocol_version"] = proto
+                changed = True
+                print(f"updated protocol_version for {rel_path}")
+
         computed = sha256_of(map_path)
         declared = entry.get("sha256")
         if computed != declared:
@@ -1143,6 +1154,23 @@ def main() -> int:
                 entry["sha256"] = computed
                 changed = True
                 print(f"updated sha256 for {rel_path}")
+    return changed
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--check", action="store_true",
+                    help="CI mode: fail on any validation/hash mismatch, write nothing")
+    ap.add_argument("--draft", metavar="FILE",
+                    help="validate one Tuya profile file that is not in the index (a cmd profile "
+                         "needs no signature here), print the index entry it will need, and exit")
+    args = ap.parse_args()
+    if args.draft:
+        return draft_main(args.draft)
+
+    index = json.loads(INDEX_PATH.read_text())
+    problems: list[str] = []
+    changed = process_maps_index(index, args, problems, ROOT)
 
     chargers_changed, chargers_count = process_chargers_index(args, problems)
     tuya_changed, tuya_count = process_tuya_index(args, problems)

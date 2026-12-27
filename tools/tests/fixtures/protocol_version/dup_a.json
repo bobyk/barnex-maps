@@ -1,0 +1,16 @@
+{
+  "brand": "Test",
+  "model": "Minimal",
+  "protocol_version": "fixture_v1",
+  "transport": {
+    "type": "tcp"
+  },
+  "register_map": [
+    {
+      "name": "pv_power",
+      "address": 1,
+      "function_code": 3,
+      "data_type": "uint16"
+    }
+  ]
+}
