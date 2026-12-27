@@ -167,6 +167,25 @@
       "access": "read"
     },
     {
+      "name": "generator_power",
+      "address": 33530,
+      "function_code": 4,
+      "data_type": "int16",
+      "scale": 10,
+      "unit": "W",
+      "access": "read"
+    },
+    {
+      "name": "today_generator_energy",
+      "address": 33531,
+      "function_code": 4,
+      "data_type": "uint16",
+      "scale": 0.1,
+      "unit": "kWh",
+      "access": "read",
+      "min_refresh_s": 300
+    },
+    {
       "name": "today_pv_energy",
       "address": 33035,
       "function_code": 4,
@@ -291,5 +310,5 @@
       "min_refresh_s": 300
     }
   ],
-  "checksum": "f627e5efdb15110f05fcfb4d207bbeb9ea87a4e90a7dbdbaa804c5c5171ea216"
+  "checksum": "b9966e38e16a646308388332e3c45112c1b48a1c75eec9565580118655731156"
 }
